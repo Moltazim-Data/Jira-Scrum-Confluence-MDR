@@ -1,0 +1,8 @@
+digraph G{graph[rankdir=LR,fontname="Helvetica",fontsize=11,pad=0.3,nodesep=0.35,ranksep=0.4];node[fontname="Helvetica",fontsize=10,shape=box,style="rounded,filled",fillcolor="#F2F4F5",color="#0E1114"];edge[color="#0E1114",arrowsize=0.7,fontname="Helvetica",fontsize=10];
+start[shape=circle,label="",width=0.3,fillcolor="#0E1114"];
+a[label="Log in to\nMeta Ads Manager"];b[label="Copy numbers\ninto Excel\n(~40 min)"];c[label="Log in to\nTikTok Ads Manager"];d[label="Copy numbers\n(~30 min)"];
+e[label="Ask client for\nbookings by email"];f[label="Wait for reply\n(1–5 days)",fillcolor="#FBEBEB",color="#E8251A"];g[label="Calculate KPIs\nby hand (~45 min)",fillcolor="#FBEBEB",color="#E8251A"];
+h[label="Write report\nin Word (~60 min)"];i[label="Email PDF\nto client"];end[shape=doublecircle,label="",width=0.25,fillcolor="#0E1114"];
+start->a->b->c->d->e->f->g->h->i->end;
+note[shape=note,fillcolor="#F9EEDA",color="#B8893A",label="Pain points:\n• ~3.5 h per client per month\n• typos when copying\n• report late when client replies late"];
+}

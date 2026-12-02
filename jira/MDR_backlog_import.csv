@@ -1,0 +1,256 @@
+Issue Id,Parent,Summary,Issue Type,Description,Priority,Story Points,Labels,Sprint
+1,,Discovery & requirements,Epic,"Understand how the monthly ads report is made today, find the real pain points and agree on goals and KPIs.",High,,mdr,
+2,,Data collection,Epic,"Bring Meta Ads, TikTok Ads and booking data into one Google Sheet automatically.",High,,mdr,
+3,,Report automation,Epic,Build the n8n workflow that calculates KPIs and drafts the report every month.,High,,mdr,
+4,,Report & recommendation,Epic,"Design the report: KPIs, charts and the Good / Not good / To-do verdict.",High,,mdr,
+5,,Rollout & handover,Epic,"Test with a client, document everything and hand over.",High,,mdr,
+6,1,Map the current (as-is) report process,Story,"*User story*
+As an account manager, I want to see every manual step of the monthly report, so that we know where time is lost.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given the report is made by hand today
+  When I interview the person who makes it
+  Then I get a list of every step, tool and time spent
+Scenario 2
+  Given the list of steps
+  When I draw the as-is process
+  Then the process map is saved in Confluence and linked to this story
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",High,3,"mdr,discovery",MDR Sprint 1
+7,1,Run a discovery workshop with a client,Story,"*User story*
+As a business analyst, I want to learn which questions the client wants the report to answer, so that the report shows what matters to them.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given a 45-minute workshop with the client
+  When I ask about goals, decisions and pain points
+  Then the top 3 questions are written in the meeting notes
+Scenario 2
+  Given the meeting notes
+  When I share them with the client
+  Then the client confirms them in writing
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",High,3,"mdr,discovery,workshop",MDR Sprint 1
+8,1,Define the KPI list and definitions,Story,"*User story*
+As a client, I want one clear definition for every number, so that nobody argues about what a number means.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given the questions from the workshop
+  When I define KPIs (spend, bookings, cost per booking, CTR)
+  Then each KPI has a formula, a source and an owner in the KPI glossary
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",High,2,"mdr,requirements",MDR Sprint 1
+9,1,Write the requirements page (BRD),Story,"*User story*
+As a product owner, I want all requirements in one place, so that the team builds the right thing.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given goals, KPIs and process map
+  When I write the requirements page
+  Then it contains scope, out of scope, user stories and acceptance criteria
+Scenario 2
+  Given the requirements page
+  When the client reviews it
+  Then it is marked ""Approved"" with a date
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",Medium,3,"mdr,requirements",MDR Sprint 1
+10,2,Export Meta Ads data automatically,Story,"*User story*
+As an account manager, I want Meta campaign data in the sheet without copying, so that I save time and avoid typos.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given a Meta ad account with partner access
+  When the workflow runs on the 1st of the month
+  Then last month's spend, impressions, clicks and results per campaign are in the sheet
+Scenario 2
+  Given the Meta API returns an error
+  When the workflow runs
+  Then I receive an email alert and the old data stays unchanged
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",High,5,"mdr,data,meta",MDR Sprint 2
+11,2,Export TikTok Ads data automatically,Story,"*User story*
+As an account manager, I want TikTok campaign data in the same format as Meta, so that both platforms can be compared.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given a TikTok ad account with partner access
+  When the workflow runs
+  Then last month's TikTok data is in the sheet with the same columns as Meta
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",Medium,5,"mdr,data,tiktok",MDR Sprint 2
+12,2,Import bookings from the booking system,Story,"*User story*
+As a client, I want to see real bookings next to ad results, so that I know what the ads really bring.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given a monthly CSV export from the booking system
+  When I upload it to the input folder
+  Then the bookings per week and per source are in the sheet
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",High,3,"mdr,data",MDR Sprint 2
+13,2,Build data quality checks,Task,"*User story*
+As an analyst, I want automatic checks on the imported data, so that wrong numbers never reach the client.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given the imported data
+  When the checks run
+  Then missing days, duplicate rows and negative values are flagged in a ""Checks"" tab
+Scenario 2
+  Given a check fails
+  When the report is generated
+  Then the report is blocked and I get an alert
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",High,3,"mdr,data-quality",MDR Sprint 2
+14,3,Calculate KPIs in the sheet,Story,"*User story*
+As an analyst, I want KPIs calculated by formulas from the raw data, so that the numbers are always consistent.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given raw data for both platforms
+  When the sheet recalculates
+  Then cost per booking, CTR and month-on-month change match the KPI glossary
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",High,3,"mdr,kpi",MDR Sprint 2
+15,3,Schedule the monthly workflow in n8n,Story,"*User story*
+As an account manager, I want the whole report to start by itself on the 1st, so that I do not forget it.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given the n8n workflow is active
+  When it is 06:00 on the 1st of the month
+  Then data import, checks and KPI calculation run in this order
+Scenario 2
+  Given one step fails
+  When the workflow stops
+  Then the error is logged and I get an email with the step name
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",Medium,5,"mdr,automation,n8n",MDR Sprint 3
+16,3,Draft the verdict text with AI,Story,"*User story*
+As an account manager, I want a first draft of the Good / Not good / To-do text, so that I only need to review, not write from zero.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given the KPI table for the month
+  When the AI step runs
+  Then a draft with 1 good point, 1 problem and 1 action is written into the report
+Scenario 2
+  Given the AI draft
+  When I review it
+  Then nothing is sent to the client before I approve it
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",Medium,3,"mdr,ai",MDR Sprint 3
+17,4,Design the report layout,Story,"*User story*
+As a client, I want a one-page report I understand in 2 minutes, so that I can decide quickly.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given the KPI list
+  When I design the layout
+  Then the page shows 4 KPI tiles, 2 charts, the top creatives table and the verdict
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",Medium,3,"mdr,design",MDR Sprint 1
+18,4,Build the report in Looker Studio,Story,"*User story*
+As a client, I want a live report linked to the sheet, so that I can open it any time.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given the KPI sheet
+  When I open the report link
+  Then the numbers match the sheet and I can switch between months
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",High,5,"mdr,report",MDR Sprint 3
+19,4,Export the report as PDF and email it,Story,"*User story*
+As a client, I want the report in my inbox each month, so that I do not need to log in anywhere.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given the report is approved by the account manager
+  When the send step runs
+  Then the client receives a PDF and the link by email
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",Medium,2,"mdr,report,automation",MDR Sprint 3
+20,5,Test end to end with one client,Task,"*User story*
+As an analyst, I want to run the whole flow with real data once, so that we find problems before rollout.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given a test client with 1 month of data
+  When I run the workflow manually
+  Then every acceptance criterion of S5–S14 passes and results are recorded in the test log
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",High,3,"mdr,testing",MDR Sprint 3
+21,5,Write the runbook and handover page,Task,"*User story*
+As an account manager, I want instructions for running and fixing the workflow, so that anyone can run it without me.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given the finished workflow
+  When I write the runbook
+  Then it covers schedule, credentials owner, common errors and how to re-run a month
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",Medium,2,"mdr,documentation",MDR Sprint 3
+22,5,Sprint reviews and retrospectives,Task,"*User story*
+As a team, I want to review each sprint and improve the next one, so that we learn as we go.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given the end of a sprint
+  When we hold review and retro
+  Then notes are saved in Confluence with 1–3 action items
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",Low,1,"mdr,agile",MDR Sprint 1
+23,2,"TikTok spend shows in cents, not euros",Bug,"*User story*
+As an account manager, I want correct spend values, so that the KPIs are right.
+
+*Acceptance criteria (Gherkin)*
+{code}
+Scenario 1
+  Given TikTok data is imported
+  When I compare spend with TikTok Ads Manager
+  Then the spend in the sheet is equal, not 100× higher
+{code}
+
+*Definition of Done*: acceptance criteria pass · reviewed · documented in Confluence",High,1,"mdr,bug,tiktok",MDR Sprint 2
+24,10,Create Meta app and long-lived token,Sub-task,,Medium,,mdr,
+25,10,Map Meta fields to sheet columns,Sub-task,,Medium,,mdr,
+26,10,Add error alert by email,Sub-task,,Medium,,mdr,
+27,15,Build n8n workflow skeleton,Sub-task,,Medium,,mdr,
+28,15,"Add schedule trigger (1st, 06:00)",Sub-task,,Medium,,mdr,
+29,15,Add error branch and logging,Sub-task,,Medium,,mdr,

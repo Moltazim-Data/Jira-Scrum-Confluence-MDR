@@ -1,0 +1,9 @@
+digraph G{graph[rankdir=LR,fontname="Helvetica",fontsize=11,pad=0.3,nodesep=0.35,ranksep=0.4];node[fontname="Helvetica",fontsize=10,shape=box,style="rounded,filled",fillcolor="#F2F4F5",color="#0E1114"];edge[color="#0E1114",arrowsize=0.7,fontname="Helvetica",fontsize=10];
+start[shape=circle,label="",width=0.3,fillcolor="#0E1114"];
+t[label="Schedule\n1st, 06:00",shape=box,fillcolor="#E7F1FB"];
+m[label="Import Meta\n(API)",fillcolor="#E5F4E4"];k[label="Import TikTok\n(API)",fillcolor="#E5F4E4"];bk[label="Import bookings\n(CSV folder)",fillcolor="#E5F4E4"];
+q[label="Data quality\nchecks",shape=diamond,fillcolor="#F9EEDA"];al[label="Email alert\n+ stop",fillcolor="#FBEBEB",color="#E8251A"];
+kpi[label="Calculate KPIs\n(sheet)"];ai[label="AI drafts\nverdict"];rv[label="Account manager\nreviews (~15 min)",fillcolor="#EFEDFF"];
+rep[label="Looker Studio\nreport + PDF"];send[label="Email to client"];end[shape=doublecircle,label="",width=0.25,fillcolor="#0E1114"];
+start->t; t->m; t->k; t->bk; m->q; k->q; bk->q; q->al[label="fail"]; q->kpi[label="ok"]; kpi->ai->rv->rep->send->end;
+}
