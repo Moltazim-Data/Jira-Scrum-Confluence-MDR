@@ -1,5 +1,7 @@
 # Monthly Digital Report (MDR) – Jira Scrum + Confluence
 
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 Practice project: running a small automation project with **Scrum in Jira** and documenting it in **Confluence**.
 
 **Scenario:** a small digital agency builds its monthly ads report for clients (Meta, Google, TikTok) by hand – about a day of copy-paste per month and error-prone numbers. Goal: an automated, consistent monthly report with agreed KPIs.
@@ -41,6 +43,9 @@ Feature: Run a discovery workshop with a client
 Jira Software (Scrum) · Confluence · Gherkin · Graphviz
 
 All client data is fictional.
+
+## License
+MIT – see [LICENSE](LICENSE). Sample data only.
 
 ---
 
